@@ -4,5 +4,10 @@ allowBuilds:
 # esbuild <0.28.1 carries GHSA-g7r4-m6w7-qqqr (dev-server file read on Windows).
 # vitest still resolves to the vulnerable range, so pin it forward here until it
 # widens its own range. Dev-only dependency; nothing ships to consumers.
+# vite (critical GHSA, 2026-12), source-map-js, and semver — same story: vitest and
+# coverage-v8 accept the patched versions but the lockfile held older ones. Dev-only.
 overrides:
   esbuild: ">=0.28.1"
+  vite: ">=8.2.6"
+  source-map-js: ">=1.2.2"
+  semver: ">=7.8.6"
