@@ -32,10 +32,9 @@ on:
       since-ref:
         description: >-
           Count commits from this ref instead of the tag matching the published
-          version. Should not be needed: unlike the other repos in this scope,
-          this one's v1.0.2 tag already sits on a1569df, exactly the commit the
-          registry reports as 1.0.2's gitHead, so the range resolves on its own.
-          Leave empty unless it does not.
+          version. Needed for the first @tselect release: the tag named after the
+          published 1.0.0 is @bluejay's, so the range otherwise reaches back into
+          a lineage that has nothing to do with this package.
         type: string
         default: ''
 
@@ -63,3 +62,8 @@ jobs:
       dry-run: ${{ inputs.dry-run }}
       dist-tag: ${{ inputs.dist-tag }}
       since-ref: ${{ inputs.since-ref }}
+    secrets:
+      # An admin's fine-grained PAT (this repository, Contents: read and write).
+      # The push to `main` needs it to bypass the rulesets; see the reusable
+      # workflow's `release-token` for why GITHUB_TOKEN cannot.
+      release-token: ${{ secrets.RELEASE_TOKEN }}
